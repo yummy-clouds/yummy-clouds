@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default;
+}
+
+@layer base {
+  [data-theme="yummy-light"] {
+    color-scheme: light;
+    --color-base-100: #fdfbf7;
+    --color-base-200: #f7f1e6;
+    --color-base-300: #ebe0cf;
+    --color-base-content: #2b1a12;
+    --color-primary: #b5652e;
+    --color-primary-content: #ffffff;
+    --color-secondary: #3a2318;
+    --color-secondary-content: #fdf8f0;
+    --color-accent: #d99b66;
+    --color-accent-content: #2b1a12;
+    --color-neutral: #4f3527;
+    --color-neutral-content: #fdfbf7;
+    --color-info: #2d6a9f;
+    --color-info-content: #ffffff;
+    --color-success: #2a7b5c;
+    --color-success-content: #ffffff;
+    --color-warning: #c87a19;
+    --color-warning-content: #ffffff;
+    --color-error: #b83b3b;
+    --color-error-content: #ffffff;
+    --radius-selector: 0.625rem;
+    --radius-field: 0.625rem;
+    --radius-box: 0.875rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Smooth anchor scrolling offset under sticky header */
+[data-doc-section] {
+  scroll-margin-top: 5.25rem;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f7f1e6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8c6b0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b5652e;
+}
