@@ -12,7 +12,7 @@ export function ProductsDirectory({
 }: ProductsDirectoryProps) {
   return (
     <section className="mx-auto max-w-5xl py-6 pb-16">
-      <div className="mb-8 rounded-2xl border border-base-300 bg-gradient-to-br from-white via-[#fdf9f2] to-[#f6ead9] p-6 sm:p-8">
+      <div className="mb-8 rounded-2xl border border-base-300 bg-linear-to-br from-white via-[#fdf9f2] to-[#f6ead9] p-6 sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
           <img
             src="/logo.jpg"

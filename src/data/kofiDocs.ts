@@ -42,7 +42,7 @@ export const kofiProduct: ProductDoc = {
           type: 'callout',
           variant: 'tip',
           title: 'Minimal syntax, native execution',
-          text: 'Kofi keeps declarations, loops, vectors, and console I/O concise—supporting type inference with var, Go-style for loops, dynamic vector(T) arrays, and specifier-free printf and scanf.',
+          text: 'Kofi keeps declarations, loops, vectors, and console I/O concise—supporting type inference with var, Minimal for loops, dynamic vector(T) arrays, and specifier-free printf and scanf.',
         },
         {
           type: 'code',
@@ -73,24 +73,24 @@ export const kofiProduct: ProductDoc = {
               id: 'linux-macos',
               label: 'Linux / macOS',
               language: 'bash',
-              code: 'git clone https://github.com/yummy-clouds/kofi.git && cd kofi',
-              note: 'Runs the Makefile using GNU Make on Linux or macOS.',
+              code: 'curl -fsSL https://raw.githubusercontent.com/yummy-clouds/kofi/main/install.sh | sh',
+              note: '',
             },
             {
               id: 'windows',
-              label: 'Windows (MinGW)',
+              label: 'Windows',
               language: 'bash',
-              code: 'git clone https://github.com/yummy-clouds/kofi.git && cd kofi',
-              note: 'Runs the Makefile using MinGW on Windows.',
+              code: 'irm https://raw.githubusercontent.com/yummy-clouds/kofi/main/install.ps1 | iex',
+              note: '',
             },
           ],
         },
-        {
-          type: 'code',
-          language: 'bash',
-          title: 'Compile with gcc directly',
-          code: 'gcc -Wall -Wextra -std=c99 -g src/main.c src/lexer.c src/parser.c src/codegen.c src/util.c -o kofi.exe',
-        },
+        // {
+        //   type: 'code',
+        //   language: 'bash',
+        //   title: 'Compile with gcc directly',
+        //   code: 'gcc -Wall -Wextra -std=c99 -g src/main.c src/lexer.c src/parser.c src/codegen.c src/util.c -o kofi.exe',
+        // },
       ],
     },
     {
@@ -101,14 +101,14 @@ export const kofiProduct: ProductDoc = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Pass your `.kf` file to the compiled `kofi.exe` binary to transpile and build `output.exe`, then run the generated executable directly.',
+          text: '',
         },
         {
           type: 'code',
           language: 'bash',
-          title: 'Compile and execute a .kf program',
-          code: `./kofi.exe examples/vector.kf # ./kofi.out for linux
-./output.exe`,
+          title: 'Compile and execute a output',
+          code: `kofi filename.kf # Compile
+./output # Execute`,
         },
       ],
     },
@@ -222,13 +222,15 @@ fc main() {
           type: 'code',
           language: 'kofi',
           title: 'variables.kf',
-          code: `var x: int = 10
-var y = 3.14
-var z: stg
+          code: `fc main() {
+  var x: int = 10
+  var y = 3.14
+  var z: stg
 
-printf("x = ", x, "\\n")
-printf("y = ", y, "\\n")
-printf("z = ", z, "\\n")`,
+  printf("x = ", x, "\\n")
+  printf("y = ", y, "\\n")
+  printf("z = ", z, "\\n")
+}`,
         },
       ],
     },
@@ -273,13 +275,15 @@ printf("z = ", z, "\\n")`,
           type: 'code',
           language: 'kofi',
           title: 'vector.kf',
-          code: `var v: vector(int) = {1, 2, 3}
-v[0] = 100
-v.add(4, 3)
-v.remove(2)
+          code: `fc main() {
+  var v: vector(int) = {1, 2, 3}
+  v[0] = 100
+  v.add(4, 3)
+  v.remove(2)
 
-printf("Items: ", v, "\\n")
-printf("Size: ", v.size(), "\\n")`,
+  printf("Items: ", v, "\\n")
+  printf("Size: ", v.size(), "\\n")
+}`,
           output: `Items: {100, 3, 4}\nSize: 3`,
         },
       ],
@@ -298,14 +302,16 @@ printf("Size: ", v.size(), "\\n")`,
           type: 'code',
           language: 'kofi',
           title: 'conditions.kf',
-          code: `var score: int = 85
+          code: `fc main() {
+  var score: int = 85
 
-if score >= 90 {
+  if score >= 90 {
     printf("Grade: A\\n")
-} else if score >= 75 {
+  } else if score >= 75 {
     printf("Grade: B\\n")
-} else {
+  } else {
     printf("Grade: C\\n")
+  }
 }`,
           output: `Grade: B`,
         },
@@ -350,22 +356,24 @@ if score >= 90 {
           type: 'code',
           language: 'kofi',
           title: 'loops.kf',
-          code: `for var i: int = 0; i < 5; i = i + 1 {
+          code: `fc main() {
+  for var i: int = 0; i < 5; i = i + 1 {
     if i == 2 {
         continue
     }
     printf("", i, "\\n")
-}
+  }
 
-var count: int = 3
-for count > 0 {
+  var count: int = 3
+  for count > 0 {
     printf("Countdown: ", count, "\\n")
     count = count - 1
-}
+  }
 
-for {
+  for {
     printf("Done\\n")
     break
+  }
 }`,
         },
       ],
@@ -403,12 +411,14 @@ for {
           type: 'code',
           language: 'kofi',
           title: 'io.kf',
-          code: `var a: int
-scanf("enter a num: ", a)
-printf("Value: ", a, "\\n")
+          code: `fc main() {
+  var a: int
+  scanf("enter a num: ", a)
+  printf("Value: ", a, "\\n")
 
-var v: vector(int) = {1, 2, 3}
-printf("", v, "\\n")`,
+  var v: vector(int) = {1, 2, 3}
+  printf("", v, "\\n")
+}`,
           output: `enter a num: 7\nValue: 7\n{1, 2, 3}`,
         },
       ],
