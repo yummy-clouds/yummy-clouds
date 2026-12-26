@@ -5,7 +5,7 @@ export const kofiProduct: ProductDoc = {
   name: 'Kofi',
   fullName: 'Kofi Programming Language',
   tagline:
-    'Kofi is a lightweight, compiled programming language that transpiles to C and compiles directly to native binaries.',
+    'Kofi is a lightweight, compiled programming language.',
   category: 'Programming Language',
   status: 'Active',
   badges: ['.kf source', 'Transpiles to C', 'Native binaries'],
@@ -23,7 +23,7 @@ export const kofiProduct: ProductDoc = {
     {
       label: 'Compiler Core',
       value: 'C99 Toolchain',
-      description: 'Built from src/main.c, lexer.c, parser.c, codegen.c, and util.c with gcc.',
+      description: 'Built from source c language files with gcc.',
     },
   ],
   sections: [
@@ -42,14 +42,14 @@ export const kofiProduct: ProductDoc = {
           type: 'callout',
           variant: 'tip',
           title: 'Minimal syntax, native execution',
-          text: 'Kofi keeps declarations, loops, vectors, and console I/O concise—supporting type inference with var, Minimal for loops, dynamic vector(T) arrays, and specifier-free printf and scanf.',
+          text: 'Kofi keeps declarations, loops, vectors, and console I/O concise—supporting type inference with var, Minimal for loop, dynamic vector(T) arrays, and specifier-free printf and scanf.',
         },
         {
           type: 'code',
           language: 'kofi',
           title: 'hello.kf',
           code: `fc main() {
-    printf("hello world")
+    printf("hello world\\n")
 }`,
           output: `hello world`,
         },
@@ -59,15 +59,15 @@ export const kofiProduct: ProductDoc = {
       id: 'building-compiler',
       title: 'Installation',
       group: 'Getting Started',
-      summary: 'Build kofi.exe using Make on Windows, Linux, or macOS, or compile directly with gcc.',
+      summary: '',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Ensure `gcc` is installed and available on your PATH, then build the Kofi compiler using Make or by invoking `gcc` manually.',
+          text: 'Ensure `gcc` is installed and available on your PATH, then install using below command.',
         },
         {
           type: 'os-tabs',
-          title: 'Clone the repo and build with Make',
+          title: 'Script installation',
           tabs: [
             {
               id: 'linux-macos',
@@ -97,7 +97,7 @@ export const kofiProduct: ProductDoc = {
       id: 'running-programs',
       title: 'Running Programs',
       group: 'Getting Started',
-      summary: 'Compile a .kf source file with kofi.exe and execute the generated native binary.',
+      summary: 'Compile a .kf source file and execute the generated native binary.',
       blocks: [
         {
           type: 'paragraph',
@@ -107,7 +107,7 @@ export const kofiProduct: ProductDoc = {
           type: 'code',
           language: 'bash',
           title: 'Compile and execute a output',
-          code: `kofi filename.kf # Compile
+          code: `kofi <filename>.kf # Compile
 ./output # Execute`,
         },
       ],
@@ -321,11 +321,11 @@ fc main() {
       id: 'loops',
       title: 'Loops (for)',
       group: 'Language Reference',
-      summary: 'A single Go-style for statement supporting three-clause, condition-only, and infinite loops.',
+      summary: 'A single for statement supporting three-clause, condition-only, and infinite loops.',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Kofi uses a single Go-style `for` keyword for all iteration patterns, paired with `break` and `continue` for loop control.',
+          text: 'Kofi uses a single `for` keyword for all iteration patterns, paired with `break` and `continue` for loop control.',
         },
         {
           type: 'list',
